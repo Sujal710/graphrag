@@ -1,0 +1,1255 @@
+2025-08-13 04:13:52.0422 - INFO - graphrag.cli.index - Logging enabled at C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\my_graph_project\logs\logs.txt
+2025-08-13 04:14:03.0057 - INFO - graphrag.index.validate_config - LLM Config Params Validated
+2025-08-13 04:14:06.0337 - INFO - graphrag.index.validate_config - Embedding LLM Config Params Validated
+2025-08-13 04:14:06.0337 - INFO - graphrag.cli.index - Starting pipeline run. False
+2025-08-13 04:14:06.0339 - INFO - graphrag.cli.index - Using default configuration: {
+    "root_dir": "C:\\Users\\Sujal\\Desktop\\agentic-ai with knowledge graph\\my_graph_project",
+    "models": {
+        "default_chat_model": {
+            "api_key": "==== REDACTED ====",
+            "auth_type": "api_key",
+            "type": "openai_chat",
+            "model": "mistral:7b-instruct",
+            "encoding_model": "cl100k_base",
+            "api_base": "https://c075e22a9d40.ngrok-free.app/v1",
+            "api_version": null,
+            "deployment_name": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": true,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "retry_strategy": "native",
+            "max_retries": 10,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 25,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+        },
+        "default_embedding_model": {
+            "api_key": "==== REDACTED ====",
+            "auth_type": "api_key",
+            "type": "openai_embedding",
+            "model": "nomic-embed-text:latest",
+            "encoding_model": "cl100k_base",
+            "api_base": "https://c075e22a9d40.ngrok-free.app/v1",
+            "api_version": null,
+            "deployment_name": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": true,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "retry_strategy": "native",
+            "max_retries": 10,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 25,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+        }
+    },
+    "input": {
+        "storage": {
+            "type": "file",
+            "base_dir": "C:\\Users\\Sujal\\Desktop\\agentic-ai with knowledge graph\\my_graph_project\\input",
+            "storage_account_blob_url": null,
+            "cosmosdb_account_url": null
+        },
+        "file_type": "text",
+        "encoding": "utf-8",
+        "file_pattern": ".*\\.txt$",
+        "file_filter": null,
+        "text_column": "text",
+        "title_column": null,
+        "metadata": null
+    },
+    "chunks": {
+        "size": 1200,
+        "overlap": 100,
+        "group_by_columns": [
+            "id"
+        ],
+        "strategy": "tokens",
+        "encoding_model": "cl100k_base",
+        "prepend_metadata": false,
+        "chunk_size_includes_metadata": false
+    },
+    "output": {
+        "type": "file",
+        "base_dir": "C:\\Users\\Sujal\\Desktop\\agentic-ai with knowledge graph\\my_graph_project\\output",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "outputs": null,
+    "update_index_output": {
+        "type": "file",
+        "base_dir": "C:\\Users\\Sujal\\Desktop\\agentic-ai with knowledge graph\\my_graph_project\\update_output",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "cache": {
+        "type": "file",
+        "base_dir": "cache",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "reporting": {
+        "type": "file",
+        "base_dir": "C:\\Users\\Sujal\\Desktop\\agentic-ai with knowledge graph\\my_graph_project\\logs",
+        "storage_account_blob_url": null
+    },
+    "vector_store": {
+        "default_vector_store": {
+            "type": "lancedb",
+            "db_uri": "C:\\Users\\Sujal\\Desktop\\agentic-ai with knowledge graph\\my_graph_project\\output\\lancedb",
+            "url": null,
+            "audience": null,
+            "container_name": "==== REDACTED ====",
+            "database_name": null,
+            "overwrite": true
+        }
+    },
+    "workflows": null,
+    "embed_text": {
+        "model_id": "default_embedding_model",
+        "vector_store_id": "default_vector_store",
+        "batch_size": 16,
+        "batch_max_tokens": 8191,
+        "names": [
+            "entity.description",
+            "community.full_content",
+            "text_unit.text"
+        ],
+        "strategy": null
+    },
+    "extract_graph": {
+        "model_id": "default_chat_model",
+        "prompt": "prompts/extract_graph.txt",
+        "entity_types": [
+            "organization",
+            "person",
+            "geo",
+            "event"
+        ],
+        "max_gleanings": 1,
+        "strategy": null
+    },
+    "summarize_descriptions": {
+        "model_id": "default_chat_model",
+        "prompt": "prompts/summarize_descriptions.txt",
+        "max_length": 500,
+        "max_input_tokens": 4000,
+        "strategy": null
+    },
+    "extract_graph_nlp": {
+        "normalize_edge_weights": true,
+        "text_analyzer": {
+            "extractor_type": "regex_english",
+            "model_name": "en_core_web_md",
+            "max_word_length": 15,
+            "word_delimiter": " ",
+            "include_named_entities": true,
+            "exclude_nouns": [
+                "stuff",
+                "thing",
+                "things",
+                "bunch",
+                "bit",
+                "bits",
+                "people",
+                "person",
+                "okay",
+                "hey",
+                "hi",
+                "hello",
+                "laughter",
+                "oh"
+            ],
+            "exclude_entity_tags": [
+                "DATE"
+            ],
+            "exclude_pos_tags": [
+                "DET",
+                "PRON",
+                "INTJ",
+                "X"
+            ],
+            "noun_phrase_tags": [
+                "PROPN",
+                "NOUNS"
+            ],
+            "noun_phrase_grammars": {
+                "PROPN,PROPN": "PROPN",
+                "NOUN,NOUN": "NOUNS",
+                "NOUNS,NOUN": "NOUNS",
+                "ADJ,ADJ": "ADJ",
+                "ADJ,NOUN": "NOUNS"
+            }
+        },
+        "concurrent_requests": 25
+    },
+    "prune_graph": {
+        "min_node_freq": 2,
+        "max_node_freq_std": null,
+        "min_node_degree": 1,
+        "max_node_degree_std": null,
+        "min_edge_weight_pct": 40.0,
+        "remove_ego_nodes": true,
+        "lcc_only": false
+    },
+    "cluster_graph": {
+        "max_cluster_size": 10,
+        "use_lcc": true,
+        "seed": 3735928559
+    },
+    "extract_claims": {
+        "enabled": false,
+        "model_id": "default_chat_model",
+        "prompt": "prompts/extract_claims.txt",
+        "description": "Any claims or facts that could be relevant to information discovery.",
+        "max_gleanings": 1,
+        "strategy": null
+    },
+    "community_reports": {
+        "model_id": "default_chat_model",
+        "graph_prompt": "prompts/community_report_graph.txt",
+        "text_prompt": "prompts/community_report_text.txt",
+        "max_length": 2000,
+        "max_input_length": 8000,
+        "strategy": null
+    },
+    "embed_graph": {
+        "enabled": false,
+        "dimensions": 1536,
+        "num_walks": 10,
+        "walk_length": 40,
+        "window_size": 2,
+        "iterations": 3,
+        "random_seed": 597832,
+        "use_lcc": true
+    },
+    "umap": {
+        "enabled": false
+    },
+    "snapshots": {
+        "embeddings": false,
+        "graphml": true,
+        "raw_graph": false
+    },
+    "local_search": {
+        "prompt": "prompts/local_search_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "text_unit_prop": 0.5,
+        "community_prop": 0.15,
+        "conversation_history_max_turns": 5,
+        "top_k_entities": 10,
+        "top_k_relationships": 10,
+        "max_context_tokens": 12000
+    },
+    "global_search": {
+        "map_prompt": "prompts/global_search_map_system_prompt.txt",
+        "reduce_prompt": "prompts/global_search_reduce_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "knowledge_prompt": "prompts/global_search_knowledge_system_prompt.txt",
+        "max_context_tokens": 12000,
+        "data_max_tokens": 12000,
+        "map_max_length": 1000,
+        "reduce_max_length": 2000,
+        "dynamic_search_threshold": 1,
+        "dynamic_search_keep_parent": false,
+        "dynamic_search_num_repeats": 1,
+        "dynamic_search_use_summary": false,
+        "dynamic_search_max_level": 2
+    },
+    "drift_search": {
+        "prompt": "prompts/drift_search_system_prompt.txt",
+        "reduce_prompt": "prompts/drift_search_reduce_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "data_max_tokens": 12000,
+        "reduce_max_tokens": null,
+        "reduce_temperature": 0,
+        "reduce_max_completion_tokens": null,
+        "concurrency": 32,
+        "drift_k_followups": 20,
+        "primer_folds": 5,
+        "primer_llm_max_tokens": 12000,
+        "n_depth": 3,
+        "local_search_text_unit_prop": 0.9,
+        "local_search_community_prop": 0.1,
+        "local_search_top_k_mapped_entities": 10,
+        "local_search_top_k_relationships": 10,
+        "local_search_max_data_tokens": 12000,
+        "local_search_temperature": 0,
+        "local_search_top_p": 1,
+        "local_search_n": 1,
+        "local_search_llm_max_gen_tokens": null,
+        "local_search_llm_max_gen_completion_tokens": null
+    },
+    "basic_search": {
+        "prompt": "prompts/basic_search_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "k": 10,
+        "max_context_tokens": 12000
+    }
+}
+2025-08-13 04:14:06.0360 - INFO - graphrag.api.index - Initializing indexing pipeline...
+2025-08-13 04:14:06.0363 - INFO - graphrag.index.workflows.factory - Creating pipeline with workflows: ['load_input_documents', 'create_base_text_units', 'create_final_documents', 'extract_graph', 'finalize_graph', 'extract_covariates', 'create_communities', 'create_final_text_units', 'create_community_reports', 'generate_text_embeddings']
+2025-08-13 04:14:06.0364 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\my_graph_project\input
+2025-08-13 04:14:06.0366 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\my_graph_project\output
+2025-08-13 04:14:06.0375 - INFO - graphrag.index.run.run_pipeline - Running standard indexing.
+2025-08-13 04:14:06.0387 - INFO - graphrag.index.run.run_pipeline - Executing pipeline...
+2025-08-13 04:14:06.0388 - INFO - graphrag.index.input.factory - loading input from root_dir=C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\my_graph_project\input
+2025-08-13 04:14:06.0389 - INFO - graphrag.index.input.factory - Loading Input InputFileType.text
+2025-08-13 04:14:06.0390 - INFO - graphrag.storage.file_pipeline_storage - search C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\my_graph_project\input for files matching .*\.txt$
+2025-08-13 04:14:06.0441 - INFO - graphrag.index.input.util - Found 1 InputFileType.text files, loading 1
+2025-08-13 04:14:06.0442 - INFO - graphrag.index.input.util - Total number of unfiltered text rows: 1
+2025-08-13 04:14:06.0442 - INFO - graphrag.index.workflows.load_input_documents - Final # of rows loaded: 1
+2025-08-13 04:14:06.0452 - INFO - graphrag.api.index - Workflow load_input_documents completed successfully
+2025-08-13 04:14:06.0460 - INFO - graphrag.index.workflows.create_base_text_units - Workflow started: create_base_text_units
+2025-08-13 04:14:06.0462 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-08-13 04:14:06.0497 - INFO - graphrag.index.workflows.create_base_text_units - Starting chunking process for 1 documents
+2025-08-13 04:14:06.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  1/1
+2025-08-13 04:14:06.0540 - INFO - graphrag.index.workflows.create_base_text_units - Workflow completed: create_base_text_units
+2025-08-13 04:14:06.0541 - INFO - graphrag.api.index - Workflow create_base_text_units completed successfully
+2025-08-13 04:14:06.0567 - INFO - graphrag.index.workflows.create_final_documents - Workflow started: create_final_documents
+2025-08-13 04:14:06.0569 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-08-13 04:14:06.0581 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-08-13 04:14:06.0622 - INFO - graphrag.index.workflows.create_final_documents - Workflow completed: create_final_documents
+2025-08-13 04:14:06.0623 - INFO - graphrag.api.index - Workflow create_final_documents completed successfully
+2025-08-13 04:14:06.0629 - INFO - graphrag.index.workflows.extract_graph - Workflow started: extract_graph
+2025-08-13 04:14:06.0631 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-08-13 04:17:27.0847 - INFO - graphrag.logger.progress - extract graph progress: 1/12
+2025-08-13 04:20:52.0087 - INFO - graphrag.logger.progress - extract graph progress: 2/12
+2025-08-13 04:23:47.0636 - INFO - graphrag.logger.progress - extract graph progress: 3/12
+2025-08-13 04:24:21.0719 - INFO - graphrag.logger.progress - extract graph progress: 4/12
+2025-08-13 04:29:44.0028 - INFO - graphrag.logger.progress - extract graph progress: 5/12
+2025-08-13 04:32:42.0746 - INFO - graphrag.logger.progress - extract graph progress: 6/12
+2025-08-13 04:36:03.0352 - INFO - graphrag.logger.progress - extract graph progress: 7/12
+2025-08-13 04:36:29.0486 - INFO - graphrag.logger.progress - extract graph progress: 8/12
+2025-08-13 04:42:14.0141 - INFO - graphrag.logger.progress - extract graph progress: 9/12
+2025-08-13 04:47:57.0822 - ERROR - graphrag.index.operations.extract_graph.graph_extractor - error extracting graph
+Traceback (most recent call last):
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 136, in handle_async_request
+    raise exc
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 106, in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 177, in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 217, in _receive_event
+    data = await self._network_stream.read(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_backends\anyio.py", line 32, in read
+    with map_exceptions(exc_map):
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1526, in request
+    response = await self._client.send(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\GraphRAG\graphrag\index\operations\extract_graph\graph_extractor.py", line 118, in __call__
+    result = await self._process_document(text, prompt_variables)
+  File "C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\GraphRAG\graphrag\index\operations\extract_graph\graph_extractor.py", line 146, in _process_document
+    response = await self._model.achat(
+  File "C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\GraphRAG\graphrag\language_model\providers\fnllm\models.py", line 82, in achat
+    response = await self.model(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\llm\openai_chat_llm.py", line 94, in __call__
+    return await self._text_chat_llm(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\services\openai_tools_parsing.py", line 130, in __call__
+    return await self._delegate(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\base_llm.py", line 144, in __call__
+    return await self._decorated_target(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\json.py", line 78, in invoke
+    return await delegate(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\cached.py", line 137, in invoke
+    result = await delegate(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\rate_limiter.py", line 75, in invoke
+    result = await delegate(prompt, **args)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\base_llm.py", line 126, in _decorator_target
+    output = await self._execute_llm(prompt, kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\llm\openai_text_chat_llm.py", line 173, in _execute_llm
+    raw_response = await self._client.chat.completions.with_raw_response.create(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_legacy_response.py", line 381, in wrapped
+    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\resources\chat\completions\completions.py", line 2544, in create
+    return await self._post(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1791, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1544, in request
+    raise APITimeoutError(request=request) from err
+openai.APITimeoutError: Request timed out.
+2025-08-13 04:47:57.0836 - ERROR - graphrag.index.operations.extract_graph.graph_intelligence_strategy - Entity Extraction Error
+Traceback (most recent call last):
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 136, in handle_async_request
+    raise exc
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 106, in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 177, in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 217, in _receive_event
+    data = await self._network_stream.read(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_backends\anyio.py", line 32, in read
+    with map_exceptions(exc_map):
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1526, in request
+    response = await self._client.send(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\GraphRAG\graphrag\index\operations\extract_graph\graph_extractor.py", line 118, in __call__
+    result = await self._process_document(text, prompt_variables)
+  File "C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\GraphRAG\graphrag\index\operations\extract_graph\graph_extractor.py", line 146, in _process_document
+    response = await self._model.achat(
+  File "C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\GraphRAG\graphrag\language_model\providers\fnllm\models.py", line 82, in achat
+    response = await self.model(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\llm\openai_chat_llm.py", line 94, in __call__
+    return await self._text_chat_llm(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\services\openai_tools_parsing.py", line 130, in __call__
+    return await self._delegate(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\base_llm.py", line 144, in __call__
+    return await self._decorated_target(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\json.py", line 78, in invoke
+    return await delegate(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\cached.py", line 137, in invoke
+    result = await delegate(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\rate_limiter.py", line 75, in invoke
+    result = await delegate(prompt, **args)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\base_llm.py", line 126, in _decorator_target
+    output = await self._execute_llm(prompt, kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\llm\openai_text_chat_llm.py", line 173, in _execute_llm
+    raw_response = await self._client.chat.completions.with_raw_response.create(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_legacy_response.py", line 381, in wrapped
+    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\resources\chat\completions\completions.py", line 2544, in create
+    return await self._post(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1791, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1544, in request
+    raise APITimeoutError(request=request) from err
+openai.APITimeoutError: Request timed out.
+2025-08-13 04:47:57.0842 - INFO - graphrag.logger.progress - extract graph progress: 10/12
+2025-08-13 04:47:58.0253 - ERROR - graphrag.index.operations.extract_graph.graph_extractor - error extracting graph
+Traceback (most recent call last):
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 136, in handle_async_request
+    raise exc
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 106, in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 177, in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 217, in _receive_event
+    data = await self._network_stream.read(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_backends\anyio.py", line 32, in read
+    with map_exceptions(exc_map):
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1526, in request
+    response = await self._client.send(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\GraphRAG\graphrag\index\operations\extract_graph\graph_extractor.py", line 118, in __call__
+    result = await self._process_document(text, prompt_variables)
+  File "C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\GraphRAG\graphrag\index\operations\extract_graph\graph_extractor.py", line 146, in _process_document
+    response = await self._model.achat(
+  File "C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\GraphRAG\graphrag\language_model\providers\fnllm\models.py", line 82, in achat
+    response = await self.model(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\llm\openai_chat_llm.py", line 94, in __call__
+    return await self._text_chat_llm(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\services\openai_tools_parsing.py", line 130, in __call__
+    return await self._delegate(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\base_llm.py", line 144, in __call__
+    return await self._decorated_target(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\json.py", line 78, in invoke
+    return await delegate(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\cached.py", line 137, in invoke
+    result = await delegate(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\rate_limiter.py", line 75, in invoke
+    result = await delegate(prompt, **args)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\base_llm.py", line 126, in _decorator_target
+    output = await self._execute_llm(prompt, kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\llm\openai_text_chat_llm.py", line 173, in _execute_llm
+    raw_response = await self._client.chat.completions.with_raw_response.create(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_legacy_response.py", line 381, in wrapped
+    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\resources\chat\completions\completions.py", line 2544, in create
+    return await self._post(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1791, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1544, in request
+    raise APITimeoutError(request=request) from err
+openai.APITimeoutError: Request timed out.
+2025-08-13 04:47:58.0258 - ERROR - graphrag.index.operations.extract_graph.graph_intelligence_strategy - Entity Extraction Error
+Traceback (most recent call last):
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 136, in handle_async_request
+    raise exc
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 106, in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 177, in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_async\http11.py", line 217, in _receive_event
+    data = await self._network_stream.read(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_backends\anyio.py", line 32, in read
+    with map_exceptions(exc_map):
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1526, in request
+    response = await self._client.send(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\GraphRAG\graphrag\index\operations\extract_graph\graph_extractor.py", line 118, in __call__
+    result = await self._process_document(text, prompt_variables)
+  File "C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\GraphRAG\graphrag\index\operations\extract_graph\graph_extractor.py", line 146, in _process_document
+    response = await self._model.achat(
+  File "C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\GraphRAG\graphrag\language_model\providers\fnllm\models.py", line 82, in achat
+    response = await self.model(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\llm\openai_chat_llm.py", line 94, in __call__
+    return await self._text_chat_llm(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\services\openai_tools_parsing.py", line 130, in __call__
+    return await self._delegate(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\base_llm.py", line 144, in __call__
+    return await self._decorated_target(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\json.py", line 78, in invoke
+    return await delegate(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\cached.py", line 137, in invoke
+    result = await delegate(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\rate_limiter.py", line 75, in invoke
+    result = await delegate(prompt, **args)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\base_llm.py", line 126, in _decorator_target
+    output = await self._execute_llm(prompt, kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\llm\openai_text_chat_llm.py", line 173, in _execute_llm
+    raw_response = await self._client.chat.completions.with_raw_response.create(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_legacy_response.py", line 381, in wrapped
+    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\resources\chat\completions\completions.py", line 2544, in create
+    return await self._post(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1791, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1544, in request
+    raise APITimeoutError(request=request) from err
+openai.APITimeoutError: Request timed out.
+2025-08-13 04:47:58.0262 - INFO - graphrag.logger.progress - extract graph progress: 11/12
+2025-08-13 04:49:11.0046 - INFO - graphrag.logger.progress - extract graph progress: 12/12
+2025-08-13 04:49:11.0240 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 1/393
+2025-08-13 04:49:11.0241 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 2/393
+2025-08-13 04:49:11.0242 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 3/393
+2025-08-13 04:49:11.0243 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 4/393
+2025-08-13 04:49:11.0244 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 5/393
+2025-08-13 04:49:11.0245 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 6/393
+2025-08-13 04:49:11.0245 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 7/393
+2025-08-13 04:49:11.0247 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 8/393
+2025-08-13 04:49:11.0249 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 9/393
+2025-08-13 04:49:11.0251 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 10/393
+2025-08-13 04:49:11.0253 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 11/393
+2025-08-13 04:49:11.0253 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 12/393
+2025-08-13 04:49:11.0254 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 13/393
+2025-08-13 04:49:11.0254 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 14/393
+2025-08-13 04:49:11.0254 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 15/393
+2025-08-13 04:49:11.0255 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 16/393
+2025-08-13 04:49:11.0255 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 17/393
+2025-08-13 04:49:11.0256 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 18/393
+2025-08-13 04:49:11.0256 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 19/393
+2025-08-13 04:49:11.0257 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 20/393
+2025-08-13 04:49:11.0257 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 21/393
+2025-08-13 04:49:11.0258 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 22/393
+2025-08-13 04:49:11.0258 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 23/393
+2025-08-13 04:49:11.0259 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 24/393
+2025-08-13 04:49:11.0259 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 25/393
+2025-08-13 04:49:11.0260 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 26/393
+2025-08-13 04:49:11.0261 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 27/393
+2025-08-13 04:49:11.0262 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 28/393
+2025-08-13 04:49:11.0262 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 29/393
+2025-08-13 04:49:11.0263 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 30/393
+2025-08-13 04:49:11.0263 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 31/393
+2025-08-13 04:49:11.0264 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 32/393
+2025-08-13 04:49:11.0264 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 33/393
+2025-08-13 04:49:11.0267 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 34/393
+2025-08-13 04:49:11.0268 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 35/393
+2025-08-13 04:49:11.0269 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 36/393
+2025-08-13 04:49:11.0269 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 37/393
+2025-08-13 04:49:11.0271 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 38/393
+2025-08-13 04:49:11.0273 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 39/393
+2025-08-13 04:49:11.0274 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 40/393
+2025-08-13 04:49:11.0278 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 41/393
+2025-08-13 04:49:11.0282 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 42/393
+2025-08-13 04:49:11.0283 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 43/393
+2025-08-13 04:49:11.0283 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 44/393
+2025-08-13 04:49:11.0284 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 45/393
+2025-08-13 04:49:11.0284 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 46/393
+2025-08-13 04:49:11.0285 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 47/393
+2025-08-13 04:49:11.0285 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 48/393
+2025-08-13 04:49:11.0286 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 49/393
+2025-08-13 04:49:11.0286 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 50/393
+2025-08-13 04:49:11.0286 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 51/393
+2025-08-13 04:49:11.0288 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 52/393
+2025-08-13 04:49:11.0288 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 53/393
+2025-08-13 04:49:11.0289 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 54/393
+2025-08-13 04:49:11.0289 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 55/393
+2025-08-13 04:49:11.0289 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 56/393
+2025-08-13 04:49:11.0290 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 57/393
+2025-08-13 04:49:11.0290 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 58/393
+2025-08-13 04:49:11.0290 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 59/393
+2025-08-13 04:49:11.0290 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 60/393
+2025-08-13 04:49:11.0292 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 61/393
+2025-08-13 04:49:11.0292 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 62/393
+2025-08-13 04:49:11.0293 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 63/393
+2025-08-13 04:49:11.0293 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 64/393
+2025-08-13 04:49:11.0293 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 65/393
+2025-08-13 04:49:11.0294 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 66/393
+2025-08-13 04:49:11.0294 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 67/393
+2025-08-13 04:49:11.0295 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 68/393
+2025-08-13 04:49:11.0296 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 69/393
+2025-08-13 04:49:11.0298 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 70/393
+2025-08-13 04:49:11.0299 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 71/393
+2025-08-13 04:49:11.0299 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 72/393
+2025-08-13 04:49:11.0299 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 73/393
+2025-08-13 04:49:11.0300 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 74/393
+2025-08-13 04:49:11.0300 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 75/393
+2025-08-13 04:49:11.0302 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 76/393
+2025-08-13 04:49:11.0304 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 77/393
+2025-08-13 04:49:11.0305 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 78/393
+2025-08-13 04:49:11.0306 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 79/393
+2025-08-13 04:49:11.0306 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 80/393
+2025-08-13 04:49:11.0307 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 81/393
+2025-08-13 04:49:11.0307 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 82/393
+2025-08-13 04:49:11.0308 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 83/393
+2025-08-13 04:49:11.0309 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 84/393
+2025-08-13 04:49:11.0310 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 85/393
+2025-08-13 04:49:11.0310 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 86/393
+2025-08-13 04:49:11.0310 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 87/393
+2025-08-13 04:49:11.0313 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 88/393
+2025-08-13 04:49:11.0314 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 89/393
+2025-08-13 04:49:11.0315 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 90/393
+2025-08-13 04:49:11.0316 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 91/393
+2025-08-13 04:49:11.0317 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 92/393
+2025-08-13 04:49:11.0317 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 93/393
+2025-08-13 04:49:11.0318 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 94/393
+2025-08-13 04:49:11.0318 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 95/393
+2025-08-13 04:49:11.0319 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 96/393
+2025-08-13 04:49:11.0319 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 97/393
+2025-08-13 04:49:11.0319 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 98/393
+2025-08-13 04:49:11.0320 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 99/393
+2025-08-13 04:49:11.0320 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 100/393
+2025-08-13 04:49:11.0321 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 101/393
+2025-08-13 04:49:11.0322 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 102/393
+2025-08-13 04:49:11.0323 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 103/393
+2025-08-13 04:49:11.0324 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 104/393
+2025-08-13 04:49:11.0324 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 105/393
+2025-08-13 04:49:11.0325 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 106/393
+2025-08-13 04:49:11.0325 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 107/393
+2025-08-13 04:49:11.0326 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 108/393
+2025-08-13 04:49:11.0326 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 109/393
+2025-08-13 04:49:11.0327 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 110/393
+2025-08-13 04:49:11.0329 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 111/393
+2025-08-13 04:49:11.0329 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 112/393
+2025-08-13 04:49:11.0330 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 113/393
+2025-08-13 04:49:11.0330 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 114/393
+2025-08-13 04:49:11.0330 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 115/393
+2025-08-13 04:49:11.0332 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 116/393
+2025-08-13 04:49:11.0332 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 117/393
+2025-08-13 04:49:11.0333 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 118/393
+2025-08-13 04:49:11.0335 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 119/393
+2025-08-13 04:49:11.0337 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 120/393
+2025-08-13 04:49:11.0338 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 121/393
+2025-08-13 04:49:11.0338 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 122/393
+2025-08-13 04:49:11.0339 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 123/393
+2025-08-13 04:49:11.0339 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 124/393
+2025-08-13 04:49:11.0339 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 125/393
+2025-08-13 04:49:11.0339 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 126/393
+2025-08-13 04:49:11.0340 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 127/393
+2025-08-13 04:49:11.0340 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 128/393
+2025-08-13 04:49:11.0340 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 129/393
+2025-08-13 04:49:11.0341 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 130/393
+2025-08-13 04:49:11.0341 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 131/393
+2025-08-13 04:49:11.0342 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 132/393
+2025-08-13 04:49:11.0344 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 133/393
+2025-08-13 04:49:11.0345 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 134/393
+2025-08-13 04:49:11.0345 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 135/393
+2025-08-13 04:49:11.0345 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 136/393
+2025-08-13 04:49:11.0346 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 137/393
+2025-08-13 04:49:11.0346 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 138/393
+2025-08-13 04:49:11.0346 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 139/393
+2025-08-13 04:49:11.0347 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 140/393
+2025-08-13 04:49:11.0347 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 141/393
+2025-08-13 04:49:11.0347 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 142/393
+2025-08-13 04:49:11.0348 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 143/393
+2025-08-13 04:49:11.0348 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 144/393
+2025-08-13 04:49:11.0348 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 145/393
+2025-08-13 04:49:11.0349 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 146/393
+2025-08-13 04:49:11.0349 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 147/393
+2025-08-13 04:49:11.0350 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 148/393
+2025-08-13 04:49:11.0350 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 149/393
+2025-08-13 04:49:11.0352 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 150/393
+2025-08-13 04:49:11.0352 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 151/393
+2025-08-13 04:49:11.0352 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 152/393
+2025-08-13 04:49:11.0353 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 153/393
+2025-08-13 04:49:11.0353 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 154/393
+2025-08-13 04:49:11.0354 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 155/393
+2025-08-13 04:49:11.0354 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 156/393
+2025-08-13 04:49:11.0354 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 157/393
+2025-08-13 04:49:11.0355 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 158/393
+2025-08-13 04:49:11.0355 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 159/393
+2025-08-13 04:49:11.0355 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 160/393
+2025-08-13 04:49:11.0356 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 161/393
+2025-08-13 04:49:11.0356 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 162/393
+2025-08-13 04:49:11.0356 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 163/393
+2025-08-13 04:49:11.0357 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 164/393
+2025-08-13 04:49:11.0358 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 165/393
+2025-08-13 04:49:11.0358 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 166/393
+2025-08-13 04:49:11.0359 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 167/393
+2025-08-13 04:49:11.0362 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 168/393
+2025-08-13 04:49:11.0364 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 169/393
+2025-08-13 04:49:11.0366 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 170/393
+2025-08-13 04:49:11.0367 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 171/393
+2025-08-13 04:49:11.0367 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 172/393
+2025-08-13 04:49:11.0368 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 173/393
+2025-08-13 04:49:11.0368 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 174/393
+2025-08-13 04:49:11.0368 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 175/393
+2025-08-13 04:49:11.0369 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 176/393
+2025-08-13 04:49:11.0369 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 177/393
+2025-08-13 04:49:11.0369 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 178/393
+2025-08-13 04:49:11.0369 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 179/393
+2025-08-13 04:49:11.0369 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 180/393
+2025-08-13 04:49:11.0373 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 181/393
+2025-08-13 04:49:11.0375 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 182/393
+2025-08-13 04:49:11.0376 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 183/393
+2025-08-13 04:49:11.0377 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 184/393
+2025-08-13 04:49:11.0377 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 185/393
+2025-08-13 04:49:11.0378 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 186/393
+2025-08-13 04:49:11.0379 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 187/393
+2025-08-13 04:49:11.0379 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 188/393
+2025-08-13 04:49:11.0380 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 189/393
+2025-08-13 04:49:11.0380 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 190/393
+2025-08-13 04:49:11.0380 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 191/393
+2025-08-13 04:49:11.0381 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 192/393
+2025-08-13 04:49:11.0381 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 193/393
+2025-08-13 04:49:11.0381 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 194/393
+2025-08-13 04:49:11.0382 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 195/393
+2025-08-13 04:49:11.0382 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 196/393
+2025-08-13 04:49:11.0382 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 197/393
+2025-08-13 04:49:11.0383 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 198/393
+2025-08-13 04:49:11.0383 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 199/393
+2025-08-13 04:49:11.0383 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 200/393
+2025-08-13 04:49:11.0384 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 201/393
+2025-08-13 04:49:11.0384 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 202/393
+2025-08-13 04:49:11.0386 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 203/393
+2025-08-13 04:49:11.0386 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 204/393
+2025-08-13 04:49:11.0386 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 205/393
+2025-08-13 04:49:11.0387 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 206/393
+2025-08-13 04:49:11.0387 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 207/393
+2025-08-13 04:49:11.0387 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 208/393
+2025-08-13 04:49:11.0388 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 209/393
+2025-08-13 04:49:11.0388 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 210/393
+2025-08-13 04:49:11.0388 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 211/393
+2025-08-13 04:49:11.0389 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 212/393
+2025-08-13 04:49:11.0389 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 213/393
+2025-08-13 04:49:11.0389 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 214/393
+2025-08-13 04:49:11.0389 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 215/393
+2025-08-13 04:49:11.0394 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 216/393
+2025-08-13 04:49:11.0395 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 217/393
+2025-08-13 04:49:11.0396 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 218/393
+2025-08-13 04:49:11.0396 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 219/393
+2025-08-13 04:49:11.0397 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 220/393
+2025-08-13 04:49:11.0398 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 221/393
+2025-08-13 04:49:11.0398 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 222/393
+2025-08-13 04:49:11.0399 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 223/393
+2025-08-13 04:49:11.0400 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 224/393
+2025-08-13 04:49:11.0400 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 225/393
+2025-08-13 04:49:11.0401 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 226/393
+2025-08-13 04:49:11.0401 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 227/393
+2025-08-13 04:49:11.0402 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 228/393
+2025-08-13 04:49:11.0402 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 229/393
+2025-08-13 04:49:11.0403 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 230/393
+2025-08-13 04:49:11.0403 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 231/393
+2025-08-13 04:49:11.0403 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 232/393
+2025-08-13 04:49:11.0404 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 233/393
+2025-08-13 04:49:11.0405 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 234/393
+2025-08-13 04:49:11.0405 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 235/393
+2025-08-13 04:49:11.0406 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 236/393
+2025-08-13 04:49:11.0407 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 237/393
+2025-08-13 04:49:11.0407 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 238/393
+2025-08-13 04:49:11.0408 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 239/393
+2025-08-13 04:49:11.0409 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 240/393
+2025-08-13 04:49:11.0409 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 241/393
+2025-08-13 04:49:11.0410 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 242/393
+2025-08-13 04:49:11.0411 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 243/393
+2025-08-13 04:49:11.0411 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 244/393
+2025-08-13 04:49:11.0412 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 245/393
+2025-08-13 04:49:11.0414 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 246/393
+2025-08-13 04:49:11.0414 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 247/393
+2025-08-13 04:49:11.0415 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 248/393
+2025-08-13 04:49:11.0415 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 249/393
+2025-08-13 04:49:11.0416 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 250/393
+2025-08-13 04:49:11.0416 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 251/393
+2025-08-13 04:49:11.0417 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 252/393
+2025-08-13 04:49:11.0417 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 253/393
+2025-08-13 04:49:11.0418 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 254/393
+2025-08-13 04:49:11.0418 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 255/393
+2025-08-13 04:49:11.0419 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 256/393
+2025-08-13 04:49:11.0419 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 257/393
+2025-08-13 04:49:11.0419 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 258/393
+2025-08-13 04:49:11.0420 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 259/393
+2025-08-13 04:49:28.0117 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 260/393
+2025-08-13 04:49:32.0077 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 261/393
+2025-08-13 04:49:35.0969 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 262/393
+2025-08-13 04:49:53.0935 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 263/393
+2025-08-13 04:49:57.0565 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 264/393
+2025-08-13 04:50:09.0600 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 265/393
+2025-08-13 04:50:22.0626 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 266/393
+2025-08-13 04:50:30.0919 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 267/393
+2025-08-13 04:50:40.0194 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 268/393
+2025-08-13 04:50:51.0736 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 269/393
+2025-08-13 04:50:57.0221 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 270/393
+2025-08-13 04:51:01.0942 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 271/393
+2025-08-13 04:51:15.0551 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 272/393
+2025-08-13 04:51:19.0819 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 273/393
+2025-08-13 04:51:22.0738 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 274/393
+2025-08-13 04:51:27.0094 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 275/393
+2025-08-13 04:51:27.0098 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 276/393
+2025-08-13 04:51:27.0099 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 277/393
+2025-08-13 04:51:27.0099 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 278/393
+2025-08-13 04:51:27.0100 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 279/393
+2025-08-13 04:51:27.0100 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 280/393
+2025-08-13 04:51:27.0102 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 281/393
+2025-08-13 04:51:27.0104 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 282/393
+2025-08-13 04:51:27.0104 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 283/393
+2025-08-13 04:51:27.0104 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 284/393
+2025-08-13 04:51:27.0104 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 285/393
+2025-08-13 04:51:27.0105 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 286/393
+2025-08-13 04:51:27.0105 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 287/393
+2025-08-13 04:51:27.0106 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 288/393
+2025-08-13 04:51:27.0106 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 289/393
+2025-08-13 04:51:27.0107 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 290/393
+2025-08-13 04:51:27.0107 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 291/393
+2025-08-13 04:51:27.0107 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 292/393
+2025-08-13 04:51:27.0109 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 293/393
+2025-08-13 04:51:27.0110 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 294/393
+2025-08-13 04:51:27.0110 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 295/393
+2025-08-13 04:51:27.0110 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 296/393
+2025-08-13 04:51:27.0110 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 297/393
+2025-08-13 04:51:27.0111 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 298/393
+2025-08-13 04:51:27.0111 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 299/393
+2025-08-13 04:51:27.0112 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 300/393
+2025-08-13 04:51:27.0112 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 301/393
+2025-08-13 04:51:27.0112 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 302/393
+2025-08-13 04:51:27.0113 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 303/393
+2025-08-13 04:51:27.0113 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 304/393
+2025-08-13 04:51:27.0114 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 305/393
+2025-08-13 04:51:27.0114 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 306/393
+2025-08-13 04:51:27.0114 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 307/393
+2025-08-13 04:51:27.0116 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 308/393
+2025-08-13 04:51:27.0116 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 309/393
+2025-08-13 04:51:27.0117 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 310/393
+2025-08-13 04:51:27.0117 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 311/393
+2025-08-13 04:51:27.0120 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 312/393
+2025-08-13 04:51:27.0120 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 313/393
+2025-08-13 04:51:27.0122 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 314/393
+2025-08-13 04:51:27.0123 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 315/393
+2025-08-13 04:51:27.0124 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 316/393
+2025-08-13 04:51:27.0125 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 317/393
+2025-08-13 04:51:27.0125 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 318/393
+2025-08-13 04:51:27.0125 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 319/393
+2025-08-13 04:51:27.0126 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 320/393
+2025-08-13 04:51:27.0126 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 321/393
+2025-08-13 04:51:27.0126 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 322/393
+2025-08-13 04:51:27.0127 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 323/393
+2025-08-13 04:51:27.0127 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 324/393
+2025-08-13 04:51:27.0127 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 325/393
+2025-08-13 04:51:27.0128 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 326/393
+2025-08-13 04:51:27.0128 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 327/393
+2025-08-13 04:51:27.0128 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 328/393
+2025-08-13 04:51:27.0129 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 329/393
+2025-08-13 04:51:27.0130 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 330/393
+2025-08-13 04:51:27.0130 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 331/393
+2025-08-13 04:51:27.0132 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 332/393
+2025-08-13 04:51:27.0132 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 333/393
+2025-08-13 04:51:27.0132 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 334/393
+2025-08-13 04:51:27.0133 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 335/393
+2025-08-13 04:51:27.0134 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 336/393
+2025-08-13 04:51:27.0134 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 337/393
+2025-08-13 04:51:27.0135 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 338/393
+2025-08-13 04:51:27.0135 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 339/393
+2025-08-13 04:51:27.0135 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 340/393
+2025-08-13 04:51:27.0136 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 341/393
+2025-08-13 04:51:27.0137 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 342/393
+2025-08-13 04:51:27.0137 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 343/393
+2025-08-13 04:51:27.0137 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 344/393
+2025-08-13 04:51:27.0137 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 345/393
+2025-08-13 04:51:27.0138 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 346/393
+2025-08-13 04:51:27.0138 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 347/393
+2025-08-13 04:51:27.0138 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 348/393
+2025-08-13 04:51:27.0138 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 349/393
+2025-08-13 04:51:27.0138 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 350/393
+2025-08-13 04:51:27.0138 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 351/393
+2025-08-13 04:51:27.0139 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 352/393
+2025-08-13 04:51:27.0139 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 353/393
+2025-08-13 04:51:27.0140 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 354/393
+2025-08-13 04:51:27.0140 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 355/393
+2025-08-13 04:51:27.0141 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 356/393
+2025-08-13 04:51:27.0142 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 357/393
+2025-08-13 04:51:27.0143 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 358/393
+2025-08-13 04:51:27.0144 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 359/393
+2025-08-13 04:51:27.0145 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 360/393
+2025-08-13 04:51:27.0146 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 361/393
+2025-08-13 04:51:27.0146 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 362/393
+2025-08-13 04:51:27.0147 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 363/393
+2025-08-13 04:51:27.0148 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 364/393
+2025-08-13 04:51:27.0148 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 365/393
+2025-08-13 04:51:27.0148 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 366/393
+2025-08-13 04:51:27.0150 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 367/393
+2025-08-13 04:51:27.0150 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 368/393
+2025-08-13 04:51:27.0152 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 369/393
+2025-08-13 04:51:27.0152 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 370/393
+2025-08-13 04:51:27.0153 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 371/393
+2025-08-13 04:51:27.0153 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 372/393
+2025-08-13 04:51:27.0154 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 373/393
+2025-08-13 04:51:27.0154 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 374/393
+2025-08-13 04:51:27.0155 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 375/393
+2025-08-13 04:51:27.0156 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 376/393
+2025-08-13 04:51:27.0157 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 377/393
+2025-08-13 04:51:27.0158 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 378/393
+2025-08-13 04:51:27.0159 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 379/393
+2025-08-13 04:51:27.0160 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 380/393
+2025-08-13 04:51:27.0161 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 381/393
+2025-08-13 04:51:27.0162 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 382/393
+2025-08-13 04:51:27.0163 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 383/393
+2025-08-13 04:51:27.0164 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 384/393
+2025-08-13 04:51:27.0165 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 385/393
+2025-08-13 04:51:27.0166 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 386/393
+2025-08-13 04:51:27.0167 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 387/393
+2025-08-13 04:51:27.0168 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 388/393
+2025-08-13 04:51:27.0168 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 389/393
+2025-08-13 04:51:39.0630 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 390/393
+2025-08-13 04:51:53.0281 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 391/393
+2025-08-13 04:51:56.0956 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 392/393
+2025-08-13 04:52:00.0568 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 393/393
+2025-08-13 04:52:00.0588 - INFO - graphrag.index.workflows.extract_graph - Workflow completed: extract_graph
+2025-08-13 04:52:00.0589 - INFO - graphrag.api.index - Workflow extract_graph completed successfully
+2025-08-13 04:52:00.0603 - INFO - graphrag.index.workflows.finalize_graph - Workflow started: finalize_graph
+2025-08-13 04:52:00.0603 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-13 04:52:00.0637 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-13 04:52:00.0766 - INFO - graphrag.index.workflows.finalize_graph - Workflow completed: finalize_graph
+2025-08-13 04:52:00.0766 - INFO - graphrag.api.index - Workflow finalize_graph completed successfully
+2025-08-13 04:52:00.0806 - INFO - graphrag.index.workflows.extract_covariates - Workflow started: extract_covariates
+2025-08-13 04:52:00.0806 - INFO - graphrag.index.workflows.extract_covariates - Workflow completed: extract_covariates
+2025-08-13 04:52:00.0807 - INFO - graphrag.api.index - Workflow extract_covariates completed successfully
+2025-08-13 04:52:00.0807 - INFO - graphrag.index.workflows.create_communities - Workflow started: create_communities
+2025-08-13 04:52:00.0809 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-13 04:52:00.0849 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-13 04:52:00.0970 - INFO - graphrag.index.workflows.create_communities - Workflow completed: create_communities
+2025-08-13 04:52:00.0970 - INFO - graphrag.api.index - Workflow create_communities completed successfully
+2025-08-13 04:52:00.0997 - INFO - graphrag.index.workflows.create_final_text_units - Workflow started: create_final_text_units
+2025-08-13 04:52:00.0999 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-08-13 04:52:01.0007 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-13 04:52:01.0023 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-13 04:52:01.0119 - INFO - graphrag.index.workflows.create_final_text_units - Workflow completed: create_final_text_units
+2025-08-13 04:52:01.0120 - INFO - graphrag.api.index - Workflow create_final_text_units completed successfully
+2025-08-13 04:52:01.0149 - INFO - graphrag.index.workflows.create_community_reports - Workflow started: create_community_reports
+2025-08-13 04:52:01.0151 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-13 04:52:01.0158 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-13 04:52:01.0167 - INFO - graphrag.utils.storage - reading table from storage: communities.parquet
+2025-08-13 04:52:01.0253 - INFO - graphrag.index.operations.summarize_communities.graph_context.context_builder - Number of nodes at level=0 => 103
+2025-08-13 04:52:32.0343 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 1/11
+2025-08-13 04:53:07.0937 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 2/11
+2025-08-13 04:53:26.0281 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 3/11
+2025-08-13 04:53:50.0784 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 4/11
+2025-08-13 04:54:16.0819 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 5/11
+2025-08-13 04:54:41.0501 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 6/11
+2025-08-13 04:55:39.0213 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 7/11
+2025-08-13 04:56:03.0313 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 8/11
+2025-08-13 04:56:32.0104 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 9/11
+2025-08-13 04:57:09.0780 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 10/11
+2025-08-13 04:57:35.0788 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 11/11
+2025-08-13 04:57:35.0799 - INFO - graphrag.index.workflows.create_community_reports - Workflow completed: create_community_reports
+2025-08-13 04:57:35.0800 - INFO - graphrag.api.index - Workflow create_community_reports completed successfully
+2025-08-13 04:57:35.0815 - INFO - graphrag.index.workflows.generate_text_embeddings - Workflow started: generate_text_embeddings
+2025-08-13 04:57:35.0817 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-08-13 04:57:35.0840 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-13 04:57:35.0850 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-08-13 04:57:35.0877 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-13 04:57:35.0889 - INFO - graphrag.utils.storage - reading table from storage: community_reports.parquet
+2025-08-13 04:57:35.0922 - INFO - graphrag.index.workflows.generate_text_embeddings - Creating embeddings
+2025-08-13 04:57:35.0923 - INFO - graphrag.index.operations.embed_text.embed_text - using vector store lancedb with container_name default for embedding entity.description: default-entity-description
+2025-08-13 04:57:35.0949 - INFO - graphrag.index.operations.embed_text.embed_text - uploading text embeddings batch 1/1 of size 500 to vector store
+2025-08-13 04:57:36.0043 - INFO - graphrag.index.operations.embed_text.strategies.openai - embedding 263 inputs via 263 snippets using 17 batches. max_batch_size=16, batch_max_tokens=8191
+2025-08-13 04:57:40.0949 - INFO - graphrag.logger.progress - generate embeddings progress: 1/17
+2025-08-13 04:57:40.0993 - INFO - graphrag.logger.progress - generate embeddings progress: 2/17
+2025-08-13 04:57:41.0270 - INFO - graphrag.logger.progress - generate embeddings progress: 3/17
+2025-08-13 04:57:41.0674 - INFO - graphrag.logger.progress - generate embeddings progress: 4/17
+2025-08-13 04:57:42.0800 - INFO - graphrag.logger.progress - generate embeddings progress: 5/17
+2025-08-13 04:57:42.0803 - INFO - graphrag.logger.progress - generate embeddings progress: 6/17
+2025-08-13 04:57:43.0841 - INFO - graphrag.logger.progress - generate embeddings progress: 7/17
+2025-08-13 04:57:43.0854 - INFO - graphrag.logger.progress - generate embeddings progress: 8/17
+2025-08-13 04:57:43.0861 - INFO - graphrag.logger.progress - generate embeddings progress: 9/17
+2025-08-13 04:57:43.0883 - INFO - graphrag.logger.progress - generate embeddings progress: 10/17
+2025-08-13 04:57:43.0886 - INFO - graphrag.logger.progress - generate embeddings progress: 11/17
+2025-08-13 04:57:43.0890 - INFO - graphrag.logger.progress - generate embeddings progress: 12/17
+2025-08-13 04:57:43.0894 - INFO - graphrag.logger.progress - generate embeddings progress: 13/17
+2025-08-13 04:57:43.0901 - INFO - graphrag.logger.progress - generate embeddings progress: 14/17
+2025-08-13 04:57:43.0904 - INFO - graphrag.logger.progress - generate embeddings progress: 15/17
+2025-08-13 04:57:43.0906 - INFO - graphrag.logger.progress - generate embeddings progress: 16/17
+2025-08-13 04:57:43.0907 - INFO - graphrag.logger.progress - generate embeddings progress: 17/17
+2025-08-13 04:57:44.0149 - INFO - graphrag.index.operations.embed_text.embed_text - using vector store lancedb with container_name default for embedding community.full_content: default-community-full_content
+2025-08-13 04:57:44.0157 - INFO - graphrag.index.operations.embed_text.embed_text - uploading text embeddings batch 1/1 of size 500 to vector store
+2025-08-13 04:57:44.0178 - INFO - graphrag.index.operations.embed_text.strategies.openai - embedding 11 inputs via 11 snippets using 1 batches. max_batch_size=16, batch_max_tokens=8191
+2025-08-13 04:57:45.0553 - INFO - graphrag.logger.progress - generate embeddings progress: 1/1
+2025-08-13 04:57:45.0618 - INFO - graphrag.index.operations.embed_text.embed_text - using vector store lancedb with container_name default for embedding text_unit.text: default-text_unit-text
+2025-08-13 04:57:45.0626 - INFO - graphrag.index.operations.embed_text.embed_text - uploading text embeddings batch 1/1 of size 500 to vector store
+2025-08-13 04:57:45.0690 - INFO - graphrag.index.operations.embed_text.strategies.openai - embedding 12 inputs via 12 snippets using 2 batches. max_batch_size=16, batch_max_tokens=8191
+2025-08-13 04:57:46.0734 - INFO - graphrag.logger.progress - generate embeddings progress: 1/2
+2025-08-13 04:57:47.0096 - INFO - graphrag.logger.progress - generate embeddings progress: 2/2
+2025-08-13 04:57:47.0160 - INFO - graphrag.index.workflows.generate_text_embeddings - Workflow completed: generate_text_embeddings
+2025-08-13 04:57:47.0162 - INFO - graphrag.api.index - Workflow generate_text_embeddings completed successfully
+2025-08-13 04:57:47.0234 - INFO - graphrag.index.run.run_pipeline - Indexing pipeline complete.
+2025-08-13 04:57:47.0241 - INFO - graphrag.cli.index - All workflows completed successfully.
+2025-08-13 05:31:32.0790 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2025-08-13 05:31:38.0843 - INFO - graphrag.cli.query - Local Search Response:
+ Ahmedabad was founded in 1411 by Sultan Ahmad Shah, the founder of the independent state of Gujarat, which later became a part of the Mughal Empire. The city was named after him. Prior to its establishment, the area was known as Karnavati and was the capital of the Solanki dynasty.
+2025-08-13 05:42:03.0315 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2025-08-13 05:42:10.0877 - INFO - graphrag.cli.query - Local Search Response:
+ Ahmedabad is a city in India, and it doesn't have other cities within its boundaries. However, there are several towns, villages, and suburbs around Ahmedabad that are administratively part of the Ahmedabad district or the Ahmedabad Metropolitan Region. Some of these include Maninagar, Bodakdev, Satellite, Vastrapur, and Thaltej, among others. But Ahmedabad itself is a single city.
+2025-08-13 05:45:20.0653 - ERROR - graphrag.query.structured_search.global_search.search - Exception in _map_response_single_batch
+Traceback (most recent call last):
+  File "C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\GraphRAG\graphrag\query\structured_search\global_search\search.py", line 227, in _map_response_single_batch
+    model_response = await self.model.achat(
+  File "C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\GraphRAG\graphrag\language_model\providers\fnllm\models.py", line 84, in achat
+    response = await self.model(prompt, history=history, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\llm\openai_chat_llm.py", line 94, in __call__
+    return await self._text_chat_llm(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\services\openai_tools_parsing.py", line 130, in __call__
+    return await self._delegate(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\base_llm.py", line 144, in __call__
+    return await self._decorated_target(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\json.py", line 77, in invoke
+    return await this.invoke_json(delegate, prompt, kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\json.py", line 96, in invoke_json
+    return await self.try_receive_json(delegate, prompt, kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\json.py", line 112, in try_receive_json
+    result = await delegate(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\rate_limiter.py", line 75, in invoke
+    result = await delegate(prompt, **args)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\base_llm.py", line 126, in _decorator_target
+    output = await self._execute_llm(prompt, kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\llm\openai_text_chat_llm.py", line 173, in _execute_llm
+    raw_response = await self._client.chat.completions.with_raw_response.create(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_legacy_response.py", line 381, in wrapped
+    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\resources\chat\completions\completions.py", line 2544, in create
+    return await self._post(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1791, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1591, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.NotFoundError: The endpoint c075e22a9d40.ngrok-free.app is offline.
+
+ERR_NGROK_3200
+2025-08-13 05:45:20.0672 - WARNING - graphrag.query.structured_search.global_search.search - Warning: All map responses have score 0 (i.e., no relevant information found from the dataset), returning a canned 'I do not know' answer. You can try enabling `allow_general_knowledge` to encourage the LLM to incorporate relevant general knowledge, at the risk of increasing hallucinations.
+2025-08-13 05:45:20.0674 - INFO - graphrag.cli.query - Global Search Response:
+I am sorry but I am unable to answer this question given the provided data.
+2025-08-13 06:01:36.0991 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2025-08-13 06:01:44.0706 - INFO - graphrag.cli.query - Local Search Response:
+ Ahmedabad was founded in 1411 by Sultan Ahmad Shah, the founder of the independent state of Gujarat, which later became a part of the Mughal Empire. The city was named after him. Prior to its establishment, the area was known as Karnavati and was the capital of the Solanki dynasty.
+2025-08-13 06:03:07.0598 - WARNING - graphrag.query.structured_search.global_search.search - Warning: All map responses have score 0 (i.e., no relevant information found from the dataset), returning a canned 'I do not know' answer. You can try enabling `allow_general_knowledge` to encourage the LLM to incorporate relevant general knowledge, at the risk of increasing hallucinations.
+2025-08-13 06:03:07.0600 - INFO - graphrag.cli.query - Global Search Response:
+I am sorry but I am unable to answer this question given the provided data.
+2025-08-13 06:05:09.0702 - WARNING - graphrag.query.structured_search.global_search.search - Warning: All map responses have score 0 (i.e., no relevant information found from the dataset), returning a canned 'I do not know' answer. You can try enabling `allow_general_knowledge` to encourage the LLM to incorporate relevant general knowledge, at the risk of increasing hallucinations.
+2025-08-13 06:05:09.0706 - INFO - graphrag.cli.query - Global Search Response:
+I am sorry but I am unable to answer this question given the provided data.
+2025-08-13 06:08:03.0114 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2025-08-13 06:08:11.0328 - INFO - graphrag.cli.query - Local Search Response:
+ Ahmedabad, a major city in the western Indian state of Gujarat, is not composed of multiple cities but rather consists of various neighborhoods, suburbs, and administrative divisions. Here are some notable areas within Ahmedabad:
+
+1. Old City (Paldi, Jamalpur, Asarva, Law Garden)
+2. Central Ahmedabad (Sarkhej-Gandhinagar Highway, Satellite, Bodakdev)
+3. East Ahmedabad (Vastrapur Lake, Vatva, Ghatlodia)
+4. South Ahmedabad (Ellisbridge, Navrangpura, Maninagar, Thaltej)
+5. West Ahmedabad (Sabarmati Riverfront, Prahlad Nagar, Motera)
+6. North Ahmedabad (Chandkheda, Naroda, Bodakdev, Sola)
+7. Gandhinagar (Adjacent to Ahmedabad and the state capital)
+
+Each of these areas has its unique character, amenities, and attractions that contribute to the rich cultural and economic fabric of Ahmedabad.
+2025-08-13 06:11:56.0787 - WARNING - graphrag.query.structured_search.global_search.search - Warning: All map responses have score 0 (i.e., no relevant information found from the dataset), returning a canned 'I do not know' answer. You can try enabling `allow_general_knowledge` to encourage the LLM to incorporate relevant general knowledge, at the risk of increasing hallucinations.
+2025-08-13 06:11:56.0793 - INFO - graphrag.cli.query - Global Search Response:
+I am sorry but I am unable to answer this question given the provided data.
+2025-08-13 06:14:50.0970 - WARNING - graphrag.query.structured_search.global_search.search - Warning: All map responses have score 0 (i.e., no relevant information found from the dataset), returning a canned 'I do not know' answer. You can try enabling `allow_general_knowledge` to encourage the LLM to incorporate relevant general knowledge, at the risk of increasing hallucinations.
+2025-08-13 06:14:50.0974 - INFO - graphrag.cli.query - Global Search Response:
+I am sorry but I am unable to answer this question given the provided data.
+2025-08-13 06:18:51.0962 - WARNING - graphrag.query.structured_search.global_search.search - Warning: All map responses have score 0 (i.e., no relevant information found from the dataset), returning a canned 'I do not know' answer. You can try enabling `allow_general_knowledge` to encourage the LLM to incorporate relevant general knowledge, at the risk of increasing hallucinations.
+2025-08-13 06:18:51.0966 - INFO - graphrag.cli.query - Global Search Response:
+I am sorry but I am unable to answer this question given the provided data.
+2025-08-14 00:13:41.0138 - INFO - graphrag.cli.index - Logging enabled at C:\Users\Sujal\Desktop\agentic-ai with knowledge graph\my_graph_project\logs\logs.txt
+2025-08-14 00:13:49.0916 - INFO - graphrag.index.validate_config - LLM Config Params Validated
+2025-08-14 00:13:50.0994 - ERROR - graphrag.language_model.providers.fnllm.utils - Error Invoking LLM
+Traceback (most recent call last):
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\base_llm.py", line 144, in __call__
+    return await self._decorated_target(prompt, **kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\services\rate_limiter.py", line 75, in invoke
+    result = await delegate(prompt, **args)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\base\base_llm.py", line 126, in _decorator_target
+    output = await self._execute_llm(prompt, kwargs)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\fnllm\openai\llm\openai_embeddings_llm.py", line 126, in _execute_llm
+    result_raw = await self._client.embeddings.with_raw_response.create(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_legacy_response.py", line 381, in wrapped
+    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\resources\embeddings.py", line 251, in create
+    return await self._post(
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1791, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+  File "C:\Users\Sujal\AppData\Local\Programs\Python\Python310\lib\site-packages\openai\_base_client.py", line 1591, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.NotFoundError: Error code: 404 - {'error': {'message': 'model "nomic-embed-text:latest" not found, try pulling it first', 'type': 'api_error', 'param': None, 'code': None}}
+2025-08-14 00:13:51.0003 - ERROR - graphrag.index.validate_config - Embedding LLM configuration error detected. Exiting...
+Error code: 404 - {'error': {'message': 'model "nomic-embed-text:latest" not found, try pulling it first', 'type': 'api_error', 'param': None, 'code': None}}

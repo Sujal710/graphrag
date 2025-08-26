@@ -1,0 +1,474 @@
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d0" for="edge" attr.name="weight" attr.type="double" />
+  <graph edgedefault="undirected">
+    <node id="AHMEDABAD" />
+    <node id="GUJARAT" />
+    <node id="AHMED SHAH I" />
+    <node id="MANEK BURJ" />
+    <node id="SARDAR VALLABHBHAI PATEL SPORTS ENCLOVE" />
+    <node id="NARENDRA MODI STADIUM" />
+    <node id="CRICKET" />
+    <node id="FORBES" />
+    <node id="THE TIMES OF INDIA" />
+    <node id="GANDHINAGAR" />
+    <node id="GUJCOTEX" />
+    <node id="MOTERA" />
+    <node id="SARDAR PATEL UNIVERSITY OF POLICE SCIENCE AND CRIMINAL INVESTIGATION" />
+    <node id="AMC" />
+    <node id="INFORMAL HOUSING AND SLUMS" />
+    <node id="RELIGION AND ETHNICITY" />
+    <node id="THE CATHEDRAL OF OUR LADY OF MOUNT CARMEN IN MIRZAPUR" />
+    <node id="CIVIL SOCIETY ORGANIZATIONS (CSOS)" />
+    <node id="SLUM NETWORKING PROJECT (SNP)" />
+    <node id="DEMOLITION OF SLUMS" />
+    <node id="SLUM UPGRADATION PROJECTS (SUP)" />
+    <node id="1891, 1941, 2001 CENSUS DATA" />
+    <node id="DIOCESE OF AHMEDABAD" />
+    <node id="SLUM DEMOLITION" />
+    <node id="INFRASTRUCTURE DEVELOPMENT" />
+    <node id="PROVISION OF BASIC SERVICES" />
+    <node id="URBAN DEVELOPMENT OR REDEVELOPMENT PLANS" />
+    <node id="DISPLACEMENT OF RESIDENTS" />
+    <node id="SABARMATI RIVER" />
+    <node id="INDIA" />
+    <node id="SABARMATI RIVER FRONT PROJECT" />
+    <node id="NARMADA CANAL NETWORK" />
+    <node id="RANN OF KUTCH" />
+    <node id="THALTEJ-JODHPU TRKA" />
+    <node id="KANKARIA LAKE" />
+    <node id="VASTRAPUR LAKE" />
+    <node id="CHANDOLA LAKE" />
+    <node id="AHMEDABAD MUNICIPAL CORPORATION" />
+    <node id="GANDHI NAGAR" />
+    <node id="SABARMATI ASHRAM" />
+    <node id="KALUPUR STATION" />
+    <node id="SARDAR VALLABHBHAI PATEL INTERNATIONAL AIRPORT" />
+    <node id="KANKERIA LAKE PARK" />
+    <node id="ADA" />
+    <node id="SARDAR PATEL STATUE OF UNITY" />
+    <node id="AKSHARDHAM TEMPLE" />
+    <node id="POLLUTION CONTROL BOARD OF GUJARAT" />
+    <node id="SABARMATI RIVERFRONT" />
+    <node id="ASHRAM ROAD" />
+    <node id="C. G. ROAD" />
+    <node id="SARKHEJ-GANDHINAGAR HIGHWAY" />
+    <node id="NINE BRIDGES" />
+    <node id="KOPPEN CLIMATE CLASSIFICATION" />
+    <node id="HOT SEMI-ARID CLIMATE" />
+    <node id="THREE MAIN SEASONS" />
+    <node id="SUMMER" />
+    <node id="MONSOON" />
+    <node id="WINTER" />
+    <node id="DRY CLIMATE" />
+    <node id="AVERAGE SUMMER MAXIMUM" />
+    <node id="AVERAGE SUMMER MINIMUM" />
+    <node id="AVERAGE WINTER MAXIMUM" />
+    <node id="AVERAGE WINTER MINIMUM" />
+    <node id="RECORD HIGH TEMPERATURE" />
+    <node id="RECORD LOW TEMPERATURE" />
+    <node id="AVERAGE RAINFALL" />
+    <node id="NINE BRIDGES PROJECT" />
+    <node id="SARKHEJ ROAD" />
+    <node id="AIRPORT" />
+    <node id="AHEMDABAD RAILWAY STATION" />
+    <node id="SABARMATI RIVERFRONT DEVELOPMENT PROJECT" />
+    <node id="FOLK DANCE OF GUJARAT" />
+    <node id="RATH YATRA PROCESSION" />
+    <node id="DIWALI" />
+    <node id="HOLI" />
+    <node id="CHRISTMAS" />
+    <node id="MUHARRAM" />
+    <node id="DRINKING ALCOHOL" />
+    <node id="VEGETARIAN FOOD" />
+    <node id="JAMA MASJID" />
+    <node id="TEEN DARWAAZA (THIRTEEN DOORS)" />
+    <node id="SARDA ART GALLERY" />
+    <node id="CALICUT HOUSE" />
+    <node id="SHAKTI MANDIR" />
+    <node id="JAIN TEMPLES" />
+    <node id="JAGANNATH TEMPLE" />
+    <node id="GUJARATI THALI" />
+    <node id="ROTI" />
+    <node id="DAL" />
+    <node id="RICE" />
+    <node id="SHAAK" />
+    <node id="ACCOMPANIMENTS" />
+    <node id="LADDOO" />
+    <node id="MANGO" />
+    <node id="VEDHMI" />
+    <node id="MAHATMA GANDHI" />
+    <node id="KALAMBHOI LAKE" />
+    <node id="LAKSHMI ILLAM" />
+    <node id="KANKARIA ZOO" />
+    <node id="ADALJI DATTI PEER DARGAH" />
+    <node id="URS FESTIVAL" />
+    <node id="SARDAR VALLABHBHAI PATEL" />
+    <node id="NARMADA DAM" />
+    <node id="IPL TEAM GUJARAT TITANS" />
+    <node id="ROLLER SKATING" />
+    <node id="TABLE TENNIS" />
+    <node id="SABARMATI MARATHON" />
+    <node id="GEET SETHI" />
+    <node id="OLYMPIC ASPIRATIONS" />
+    <node id="2036 SUMMER OLYMPICS" />
+    <node id="OLYMPIC BID" />
+    <node id="VEER SAVARKAR SPORTS COMPLEX" />
+    <node id="GUJARAT CRICKET TEAM" />
+    <node id="SARDAR VALLABHBHAI PATEL STADIUM" />
+    <node id="ADANI AHMEDABAD MARATHON" />
+    <node id="ADANI GROUP" />
+    <node id="SPECIAL PURPOSE VEHICLE (SPV)" />
+    <node id="GUJARAT GOVERNMENT" />
+    <edge source="AHMEDABAD" target="GUJARAT">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="AHMED SHAH I">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="MANEK BURJ">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="SARDAR VALLABHBHAI PATEL SPORTS ENCLOVE">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="NARENDRA MODI STADIUM">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="CRICKET">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="FORBES">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="THE TIMES OF INDIA">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="GANDHINAGAR">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="GUJCOTEX">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="AMC">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="INFORMAL HOUSING AND SLUMS">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="RELIGION AND ETHNICITY">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="THE CATHEDRAL OF OUR LADY OF MOUNT CARMEN IN MIRZAPUR">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="SABARMATI RIVER">
+      <data key="d0">11.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="INDIA">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="SABARMATI RIVER FRONT PROJECT">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="NARMADA CANAL NETWORK">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="RANN OF KUTCH">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="THALTEJ-JODHPU TRKA">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="KANKARIA LAKE">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="VASTRAPUR LAKE">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="CHANDOLA LAKE">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="AHMEDABAD MUNICIPAL CORPORATION">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="GANDHI NAGAR">
+      <data key="d0">11.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="SABARMATI ASHRAM">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="KALUPUR STATION">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="SARDAR VALLABHBHAI PATEL INTERNATIONAL AIRPORT">
+      <data key="d0">11.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="KANKERIA LAKE PARK">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="SABARMATI RIVERFRONT">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="ASHRAM ROAD">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="C. G. ROAD">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="SARKHEJ-GANDHINAGAR HIGHWAY">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="NINE BRIDGES">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="KOPPEN CLIMATE CLASSIFICATION">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="HOT SEMI-ARID CLIMATE">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="THREE MAIN SEASONS">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="SUMMER">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="MONSOON">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="WINTER">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="DRY CLIMATE">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="AVERAGE SUMMER MAXIMUM">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="AVERAGE SUMMER MINIMUM">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="AVERAGE WINTER MAXIMUM">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="AVERAGE WINTER MINIMUM">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="RECORD HIGH TEMPERATURE">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="RECORD LOW TEMPERATURE">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="AVERAGE RAINFALL">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="NINE BRIDGES PROJECT">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="SARDAR PATEL STATUE OF UNITY">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="SARKHEJ ROAD">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="AIRPORT">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="AHEMDABAD RAILWAY STATION">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="FOLK DANCE OF GUJARAT">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="RATH YATRA PROCESSION">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="DIWALI">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="HOLI">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="CHRISTMAS">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="MUHARRAM">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="DRINKING ALCOHOL">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="VEGETARIAN FOOD">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="JAMA MASJID">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="TEEN DARWAAZA (THIRTEEN DOORS)">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="SARDA ART GALLERY">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="CALICUT HOUSE">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="SHAKTI MANDIR">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="JAIN TEMPLES">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="IPL TEAM GUJARAT TITANS">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="ROLLER SKATING">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="TABLE TENNIS">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="SABARMATI MARATHON">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="GEET SETHI">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="OLYMPIC ASPIRATIONS">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="2036 SUMMER OLYMPICS">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="OLYMPIC BID">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AHMEDABAD" target="VEER SAVARKAR SPORTS COMPLEX">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="GUJARAT" target="SABARMATI RIVER">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="GUJARAT" target="SARDAR PATEL STATUE OF UNITY">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="GUJARAT" target="AKSHARDHAM TEMPLE">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="GUJARAT" target="POLLUTION CONTROL BOARD OF GUJARAT">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="NARENDRA MODI STADIUM" target="MOTERA">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="NARENDRA MODI STADIUM" target="GUJARAT CRICKET TEAM">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="NARENDRA MODI STADIUM" target="SARDAR VALLABHBHAI PATEL STADIUM">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="GANDHINAGAR" target="SARDAR PATEL UNIVERSITY OF POLICE SCIENCE AND CRIMINAL INVESTIGATION">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AMC" target="CIVIL SOCIETY ORGANIZATIONS (CSOS)">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="AMC" target="SLUM NETWORKING PROJECT (SNP)">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="RELIGION AND ETHNICITY" target="1891, 1941, 2001 CENSUS DATA">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="THE CATHEDRAL OF OUR LADY OF MOUNT CARMEN IN MIRZAPUR" target="DIOCESE OF AHMEDABAD">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="CIVIL SOCIETY ORGANIZATIONS (CSOS)" target="SLUM NETWORKING PROJECT (SNP)">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SLUM NETWORKING PROJECT (SNP)" target="DEMOLITION OF SLUMS">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="SLUM NETWORKING PROJECT (SNP)" target="SLUM UPGRADATION PROJECTS (SUP)">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="DEMOLITION OF SLUMS" target="SLUM DEMOLITION">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SLUM UPGRADATION PROJECTS (SUP)" target="INFRASTRUCTURE DEVELOPMENT">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SLUM UPGRADATION PROJECTS (SUP)" target="PROVISION OF BASIC SERVICES">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SLUM DEMOLITION" target="URBAN DEVELOPMENT OR REDEVELOPMENT PLANS">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SLUM DEMOLITION" target="DISPLACEMENT OF RESIDENTS">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SABARMATI RIVER" target="ADA">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="KANKARIA LAKE" target="SABARMATI ASHRAM">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="KANKARIA LAKE" target="KANKARIA ZOO">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="SABARMATI ASHRAM" target="MAHATMA GANDHI">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="SABARMATI ASHRAM" target="KALAMBHOI LAKE">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="SARDAR PATEL STATUE OF UNITY" target="SARDAR VALLABHBHAI PATEL">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="SARDAR PATEL STATUE OF UNITY" target="NARMADA DAM">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="SABARMATI RIVERFRONT" target="SABARMATI RIVERFRONT DEVELOPMENT PROJECT">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="RATH YATRA PROCESSION" target="JAGANNATH TEMPLE">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="GUJARATI THALI" target="ROTI">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="GUJARATI THALI" target="DAL">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="GUJARATI THALI" target="RICE">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="GUJARATI THALI" target="SHAAK">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="GUJARATI THALI" target="ACCOMPANIMENTS">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="GUJARATI THALI" target="LADDOO">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="GUJARATI THALI" target="MANGO">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="GUJARATI THALI" target="VEDHMI">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="MAHATMA GANDHI" target="LAKSHMI ILLAM">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="ADALJI DATTI PEER DARGAH" target="URS FESTIVAL">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="ADANI AHMEDABAD MARATHON" target="ADANI GROUP">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="SPECIAL PURPOSE VEHICLE (SPV)" target="GUJARAT GOVERNMENT">
+      <data key="d0">1.0</data>
+    </edge>
+  </graph>
+</graphml>
